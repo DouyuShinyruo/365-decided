@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>租房决策工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <h1>居住方案核算</h1>
+    <p class="topbar-sub">// MONTHLY REAL COST · 真实月成本对比</p>
+  </header>
+
+  <!-- 全局设置 -->
+  <section class="panel" id="settings">
+    <h2 class="panel-ttl">全局设置</h2>
+    <div class="setting-row">
+      <label>每小时时间成本 <span class="hint">¥/h（进公式的值）</span></label>
+      <input type="number" id="hourlyCost" min="0" step="1">
+    </div>
+    <details class="estimate">
+      <summary>从月薪估算</summary>
+      <div class="setting-row">
+        <label>税后月薪 ¥</label>
+        <input type="number" id="monthlySalary" min="0" step="100">
+      </div>
+      <div class="setting-row">
+        <label>月工作小时 <span class="hint">（默认 174 = 21.75 天 × 8h）</span></label>
+        <input type="number" id="workHours" min="1" step="1">
+      </div>
+      <button type="button" id="estimateBtn" class="btn btn-ghost">用估算值填入 ↑</button>
+    </details>
+    <div class="setting-row">
+      <label>月工作天数</label>
+      <input type="number" id="workDays" min="1" step="1">
+    </div>
+    <div class="setting-row">
+      <label>预计租期（月）<span class="hint">中介费摊销用</span></label>
+      <input type="number" id="leaseMonths" min="1" step="1">
+    </div>
+    <div class="setting-row">
+      <label>推荐阈值 <span class="hint">（成本差 ≤ 此比例视为接近，默认 0.08）</span></label>
+      <input type="number" id="recommendThreshold" min="0" max="1" step="0.01">
+    </div>
+
+    <h3 class="block-ttl">质量维度与权重</h3>
+    <div id="weights"></div>
+    <button type="button" id="addDimBtn" class="btn btn-ghost">+ 添加维度</button>
+  </section>
+
+  <!-- 候选输入 -->
+  <section class="panel" id="candidates">
+    <div class="panel-head">
+      <h2 class="panel-ttl">候选房源</h2>
+      <button type="button" id="addCandBtn" class="btn">+ 添加候选</button>
+    </div>
+    <div id="candList"></div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="panel" id="results">
+    <h2 class="panel-ttl">结果</h2>
+    <div id="recommendBar"></div>
+    <div id="resultArea" class="result-area"></div>
+  </section>
+
+  <footer class="footer">
+    <button type="button" id="resetBtn" class="btn btn-danger">重置全部</button>
+    <p class="hint">数据存在本浏览器本地（localStorage）。重置将清空所有候选与设置。</p>
+  </footer>
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
