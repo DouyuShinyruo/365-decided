@@ -93,6 +93,17 @@ function renderSettings() {
     renderResults();
   };
 }
+// 原地更新各维度占比显示 —— 不重建 DOM，避免拖动滑块时节点被替换而中断拖动
+function updateWeightPcts() {
+  const box = document.getElementById('weights');
+  const wsum = state.dims.reduce((a, d) => a + Calc.num(state.weights[d.key]), 0) || 1;
+  box.querySelectorAll('.weight-row').forEach((row) => {
+    const k = row.getAttribute('data-key');
+    const pctEl = row.querySelector('.pct');
+    if (pctEl) pctEl.textContent = Math.round((Calc.num(state.weights[k]) / wsum) * 100) + '%';
+  });
+}
+
 function renderWeights() {
   const box = document.getElementById('weights');
   const wsum = state.dims.reduce((a, d) => a + Calc.num(state.weights[d.key]), 0) || 1;
@@ -111,7 +122,7 @@ function renderWeights() {
     sl.oninput = () => {
       state.weights[sl.dataset.wkey] = Calc.num(sl.value);
       saveState();
-      renderWeights();   // 重算占比显示
+      updateWeightPcts();   // 原地更新占比（重建 DOM 会打断拖动）
       renderResults();
     };
   });
